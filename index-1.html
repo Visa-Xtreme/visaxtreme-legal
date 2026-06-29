@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Visa Xtreme – Legal | The Last Tech</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy:   #0B1F3A;
+      --gold:   #C9A84C;
+      --gold-lt:#F0D085;
+      --ice:    #E8F1FA;
+      --white:  #FFFFFF;
+      --muted:  #5A6A7E;
+      --border: #D0DCE8;
+      --accent: #1A6DB5;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--ice);
+      color: var(--navy);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, var(--navy) 60%, #173660 100%);
+      color: var(--white);
+      padding: 52px 24px 44px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(201,168,76,0.18) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 50px;
+      padding: 8px 20px;
+      margin-bottom: 24px;
+    }
+    .logo-badge .dot {
+      width: 10px; height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100%{opacity:1;} 50%{opacity:0.4;}
+    }
+    .logo-badge span {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    header h1 span { color: var(--gold); }
+    header p.sub {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.5px;
+    }
+
+    /* ── NAV TABS ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      box-shadow: 0 2px 12px rgba(11,31,58,0.08);
+    }
+    nav a {
+      display: inline-block;
+      padding: 16px 36px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      border-bottom: 3px solid transparent;
+      transition: all 0.25s;
+    }
+    nav a:hover, nav a.active {
+      color: var(--accent);
+      border-bottom-color: var(--gold);
+    }
+
+    /* ── MAIN LAYOUT ── */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* ── SECTION BLOCKS ── */
+    .doc-section {
+      padding-top: 64px;
+    }
+    .doc-section + .doc-section {
+      border-top: 2px solid var(--border);
+      margin-top: 24px;
+    }
+
+    .section-label {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+    .doc-section > h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .doc-section > .effective {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+
+    /* ── ARTICLE HEADINGS ── */
+    .article {
+      margin-bottom: 32px;
+    }
+    .article h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      padding-left: 14px;
+      border-left: 3px solid var(--gold);
+    }
+    .article p {
+      color: #2C3E55;
+      margin-bottom: 10px;
+    }
+    .article ul {
+      list-style: none;
+      padding: 0;
+    }
+    .article ul li {
+      padding: 6px 0 6px 22px;
+      position: relative;
+      color: #2C3E55;
+    }
+    .article ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 12px;
+      top: 8px;
+    }
+
+    /* ── DISCLAIMER CARD ── */
+    .disclaimer-card {
+      background: linear-gradient(135deg, #FFF8E1, #FFFDE7);
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      padding: 22px 26px;
+      margin: 28px 0;
+    }
+    .disclaimer-card h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #7A5C00;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+    .disclaimer-card p {
+      font-size: 14px;
+      color: #5A4300;
+      line-height: 1.7;
+    }
+
+    /* ── LAW BADGES ── */
+    .law-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .law-badge {
+      background: var(--navy);
+      color: var(--gold-lt);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, color 0.2s;
+      cursor: pointer;
+    }
+    a.law-badge:hover {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    /* ── DIVIDER ── */
+    .gold-rule {
+      border: none;
+      border-top: 1.5px solid var(--gold);
+      opacity: 0.35;
+      margin: 40px 0;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.55);
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 13px;
+    }
+    footer strong { color: var(--gold); }
+    footer a { color: var(--gold-lt); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media(max-width: 600px) {
+      nav a { padding: 14px 18px; font-size: 12px; letter-spacing: 0.5px; }
+      .doc-section > h2 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-badge"><div class="dot"></div><span>Visa Xtreme &nbsp;by The Last Tech</span></div>
+  <h1>Legal <span>Documents</span></h1>
+  <p class="sub">Terms of Use &nbsp;·&nbsp; Privacy Policy &nbsp;·&nbsp; Effective: June 2026</p>
+</header>
+
+<!-- STICKY NAV -->
+<nav>
+  <a href="#terms" class="active">Terms of Use</a>
+  <a href="#privacy">Privacy Policy</a>
+</nav>
+
+<main>
+
+  <!-- ════════════════════════════════════════
+       SECTION 1: TERMS OF USE
+  ════════════════════════════════════════ -->
+  <div class="doc-section" id="terms">
+    <div class="section-label">Section 01</div>
+    <h2>Terms of Use</h2>
+    <p class="effective">Last Updated: June 1, 2026 &nbsp;|&nbsp; Version 1.0</p>
+
+    <div class="article">
+      <h3>1. Acceptance of Terms</h3>
+      <p>By accessing, registering, or using the <strong>Visa Xtreme</strong> mobile application, you confirm that you have read, understood, and agreed to these Terms of Use. If you do not agree, you must discontinue use of the application immediately.</p>
+      <p>These Terms constitute a legally binding agreement between you ("User") and Visa Xtreme ("we," "us," or "our").</p>
+    </div>
+
+    <div class="article">
+      <h3>2. Nature of the Service</h3>
+      <p>Visa Xtreme is an <strong>informational and self-assessment platform</strong> that provides:</p>
+      <ul>
+        <li>Schengen &amp; European visa eligibility assessment reports based on user-provided profile data</li>
+        <li>Gulf country (UAE, Saudi Arabia, Qatar, Oman, Bahrain, Kuwait) visa guidance and redirection to official embassy portals</li>
+        <li>GAMCA / Wafid medical appointment booking assistance for work visa applicants</li>
+      </ul>
+      <div class="disclaimer-card">
+        <h4>⚠ Important Disclaimer</h4>
+        <p>Visa Xtreme is <strong>NOT a visa agency, immigration consultant, or legal advisor.</strong> We do not submit applications on your behalf, nor do we recommend any third-party visa agent or agency. All reports generated are for self-guidance purposes only. Final visa decisions rest solely with the respective embassy or immigration authority.</p>
+      </div>
+    </div>
+
+    <div class="article">
+      <h3>3. User Accounts &amp; Registration</h3>
+      <ul>
+        <li>You must register via email, Google, or Facebook to access the platform</li>
+        <li>You must provide accurate, complete, and current information during registration</li>
+        <li>You are responsible for maintaining the confidentiality of your account credentials</li>
+        <li>You must be at least 18 years of age to create an account</li>
+        <li>We reserve the right to suspend or terminate accounts found to contain false information</li>
+      </ul>
+    </div>
+
+    <div class="article">
+      <h3>4. Payments &amp; Fees</h3>
+      <ul>
+        <li>GAMCA/Wafid medical booking services require a non-refundable service fee of <strong>USD $15</strong> per booking</li>
+        <li>Payments are processed securely through PayPal integration</li>
+        <li>Service fees are for platform facilitation only and do not include any government or embassy fees</li>
+        <li>All transactions are final. Refunds are not provided unless the service was not rendered due to a platform error</li>
+        <li>Visa Xtreme reserves the right to update pricing with prior notice</li>
+      </ul>
+    </div>
+
+    <div class="article">
+      <h3>5. Prohibited Activities</h3>
+      <p>Users must not:</p>
+      <ul>
+        <li>Submit false, misleading, or fraudulent information on any form</li>
+        <li>Attempt to reverse-engineer, copy, or replicate the platform's technology</li>
+        <li>Use the platform for any unlawful immigration activity</li>
+        <li>Attempt to gain unauthorized access to other user accounts or platform systems</li>
+        <li>Use automated bots or scripts to interact with the application</li>
+      </ul>
+    </div>
+
+    <div class="article">
+      <h3>6. Limitation of Liability</h3>
+      <p>To the maximum extent permitted by applicable law, Visa Xtreme and its founders, employees, or partners shall not be liable for:</p>
+      <ul>
+        <li>Visa refusals or rejections resulting from reliance on our assessment reports</li>
+        <li>Inaccuracies in visa assessment due to incorrect user-provided data</li>
+        <li>Medical test appointment delays or cancellations by GAMCA/Wafid centers</li>
+        <li>Changes in embassy requirements or policies after report generation</li>
+        <li>Any indirect, incidental, or consequential damages arising from platform use</li>
+      </ul>
+    </div>
+
+    <div class="article">
+      <h3>7. Intellectual Property</h3>
+      <p>All content, design, code, algorithms, and branding within Visa Xtreme are the exclusive intellectual property of Visa Xtreme. Unauthorized reproduction or commercial use is strictly prohibited.</p>
+    </div>
+
+    <div class="article">
+      <h3>8. Modifications to Terms</h3>
+      <p>We reserve the right to amend these Terms at any time. Continued use of the application after changes are posted constitutes acceptance of the revised Terms. Users will be notified of material changes via email or in-app notification.</p>
+    </div>
+
+    <div class="article">
+      <h3>9. Governing Law (Pakistan)</h3>
+      <p>These Terms are governed by the laws of the <strong>Islamic Republic of Pakistan</strong>, including:</p>
+      <div class="law-grid">
+        <a class="law-badge" href="https://na.gov.pk/uploads/documents/1470910865_582.pdf" target="_blank" rel="noopener">PECA 2016 ↗</a>
+        <a class="law-badge" href="https://www.pta.gov.pk/en/electronic-transaction-ordinance" target="_blank" rel="noopener">Electronic Transactions Ordinance 2002 ↗</a>
+        <a class="law-badge" href="https://moitt.gov.pk/" target="_blank" rel="noopener">Consumer Protection Rules 2020 ↗</a>
+        <a class="law-badge" href="https://www.cc.gov.pk/laws/competition-act-2010/" target="_blank" rel="noopener">Competition Act 2010 ↗</a>
+      </div>
+      <p style="margin-top:14px;">Any disputes shall be subject to the exclusive jurisdiction of the courts of Pakistan.</p>
+    </div>
+
+    <div class="article">
+      <h3>10. International Users</h3>
+      <p>For users outside Pakistan, additional international regulations may apply depending on your jurisdiction. Visa Xtreme complies with applicable international digital service laws including GDPR (EU), CCPA (California, USA), and equivalent regulations.</p>
+    </div>
+
+  </div><!-- end #terms -->
+
+  <hr class="gold-rule"/>
+
+  <!-- ════════════════════════════════════════
+       SECTION 2: PRIVACY POLICY
+  ════════════════════════════════════════ -->
+  <div class="doc-section" id="privacy">
+    <div class="section-label">Section 02</div>
+    <h2>Privacy Policy</h2>
+    <p class="effective">Last Updated: June 1, 2026 &nbsp;|&nbsp; Version 1.0</p>
+
+    <div class="article">
+      <h3>1. Introduction</h3>
+      <p>Visa Xtreme ("we," "our," or "us") is committed to protecting your personal information. This Privacy Policy explains what data we collect, how we use it, and your rights regarding that data.</p>
+      <p>By using the Visa Xtreme application, you consent to the data practices described in this policy.</p>
+    </div>
+
+    <div class="article">
+      <h3>2. Data We Collect</h3>
+      <p><strong>Account Information:</strong></p>
+      <ul>
+        <li>Full name, email address, and password (encrypted)</li>
+        <li>Google or Facebook OAuth tokens (if social login is used)</li>
+      </ul>
+      <p style="margin-top:12px;"><strong>Profile &amp; Assessment Data:</strong></p>
+      <ul>
+        <li>Age, profession, educational degree and year, nationality, travel history</li>
+        <li>Country of residence and intended destination country</li>
+      </ul>
+      <p style="margin-top:12px;"><strong>Medical Booking Data:</strong></p>
+      <ul>
+        <li>First name, last name, passport number, date of birth</li>
+        <li>Passport issue/expiry date, marital status, gender</li>
+        <li>Phone number, Gmail address</li>
+      </ul>
+      <p style="margin-top:12px;"><strong>Technical Data:</strong></p>
+      <ul>
+        <li>Device type, operating system, app version</li>
+        <li>Firebase authentication tokens and session identifiers</li>
+      </ul>
+    </div>
+
+    <div class="article">
+      <h3>3. How We Use Your Data</h3>
+      <ul>
+        <li>To generate personalized visa eligibility assessment reports</li>
+        <li>To process GAMCA/Wafid medical appointment bookings</li>
+        <li>To authenticate your identity and manage your account securely</li>
+        <li>To send email verification links and important service notifications</li>
+        <li>To improve platform performance and user experience</li>
+        <li>To comply with applicable legal obligations</li>
+      </ul>
+    </div>
+
+    <div class="article">
+      <h3>4. Data Storage &amp; Security</h3>
+      <ul>
+        <li>All user data is stored securely on <strong>Google Firebase (Firestore)</strong> with industry-standard encryption</li>
+        <li>Passport numbers and personal identifiers are encrypted at rest</li>
+        <li>Payment transactions are processed by PayPal and are never stored on our servers</li>
+        <li>We use SSL/TLS protocols for all data transmissions</li>
+        <li>Access to user data is restricted to authorized personnel only</li>
+      </ul>
+      <div class="disclaimer-card">
+        <h4>🔒 Data Safety Commitment</h4>
+        <p>We do NOT sell, trade, share, or transfer your personal data to any third party, visa agent, or immigration consultant under any circumstances. Your data is used exclusively to provide the services you request within the Visa Xtreme platform.</p>
+      </div>
+    </div>
+
+    <div class="article">
+      <h3>5. Third-Party Services</h3>
+      <p>Visa Xtreme integrates the following third-party services, each governed by their own privacy policies:</p>
+      <ul>
+        <li><strong>Google Firebase</strong> – authentication and database storage</li>
+        <li><strong>PayPal</strong> – secure payment processing</li>
+        <li><strong>Google OAuth / Facebook OAuth</strong> – optional social login</li>
+      </ul>
+      <p>We only share minimum necessary data with these services to enable their functionality.</p>
+    </div>
+
+    <div class="article">
+      <h3>6. Your Rights</h3>
+      <ul>
+        <li><strong>Access:</strong> Request a copy of the personal data we hold about you</li>
+        <li><strong>Correction:</strong> Request correction of inaccurate or incomplete data</li>
+        <li><strong>Deletion:</strong> Request deletion of your account and associated data</li>
+        <li><strong>Portability:</strong> Request your data in a machine-readable format</li>
+        <li><strong>Objection:</strong> Object to processing of your data for certain purposes</li>
+      </ul>
+      <p style="margin-top:12px;">To exercise any of these rights, email us at <a href="https://mail.google.com/mail/?view=cm&to=Visaxtreme.official@gmail.com" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">Visaxtreme.official@gmail.com</a></p>
+    </div>
+
+    <div class="article">
+      <h3>7. Data Retention</h3>
+      <p>We retain your personal data for as long as your account remains active. Upon account deletion, your data will be permanently removed from our systems within <strong>30 days</strong>, except where retention is required by law.</p>
+    </div>
+
+    <div class="article">
+      <h3>8. Children's Privacy</h3>
+      <p>Visa Xtreme is not intended for users under the age of 18. We do not knowingly collect personal data from minors. If you believe a minor has provided us with data, please contact us immediately for deletion.</p>
+    </div>
+
+    <div class="article">
+      <h3>9. Compliance with International Laws</h3>
+      <div class="law-grid">
+        <a class="law-badge" href="https://gdpr.eu/what-is-gdpr/" target="_blank" rel="noopener">GDPR (EU) 2016/679 ↗</a>
+        <a class="law-badge" href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/" target="_blank" rel="noopener">UK GDPR 2021 ↗</a>
+        <a class="law-badge" href="https://oag.ca.gov/privacy/ccpa" target="_blank" rel="noopener">CCPA (California) ↗</a>
+        <a class="law-badge" href="https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/" target="_blank" rel="noopener">PIPEDA (Canada) ↗</a>
+        <a class="law-badge" href="https://moitt.gov.pk/" target="_blank" rel="noopener">PDPA (Pakistan) ↗</a>
+        <a class="law-badge" href="https://na.gov.pk/uploads/documents/1470910865_582.pdf" target="_blank" rel="noopener">PECA 2016 ↗</a>
+      </div>
+      <p style="margin-top:14px;">For EU/UK users: You have the right to lodge a complaint with your local Data Protection Authority. For US users: We honor opt-out requests for data processing as required by CCPA.</p>
+    </div>
+
+    <div class="article">
+      <h3>10. Cookies &amp; Analytics</h3>
+      <p>The Visa Xtreme mobile application does not use browser cookies. Anonymous usage analytics may be collected via Firebase Analytics to improve app performance. This data is aggregated and non-identifiable.</p>
+    </div>
+
+    <div class="article">
+      <h3>11. Changes to This Policy</h3>
+      <p>We may update this Privacy Policy periodically. The "Last Updated" date at the top of this page will reflect any changes. Material changes will be communicated via email or in-app notification.</p>
+    </div>
+
+    <div class="article">
+      <h3>12. Contact Us</h3>
+      <p>For any privacy concerns, data requests, or legal inquiries, contact:</p>
+      <ul>
+        <li>📧 Email: <a href="https://mail.google.com/mail/?view=cm&to=Visaxtreme.official@gmail.com" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">Visaxtreme.official@gmail.com</a></li>
+        <li>🌍 Platform: Visa Xtreme Mobile Application</li>
+        <li>📍 Origin: Pakistan (International Service)</li>
+      </ul>
+    </div>
+
+  </div><!-- end #privacy -->
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Visa Xtreme</strong> &nbsp;·&nbsp; Developed by <strong>The Last Tech</strong> &nbsp;·&nbsp; Legal Documents &nbsp;·&nbsp; Version 1.0</p>
+  <p style="margin-top:6px;">© 2026 The Last Tech. All rights reserved. &nbsp;|&nbsp; <a href="https://mail.google.com/mail/?view=cm&to=Visaxtreme.official@gmail.com" target="_blank" rel="noopener">Visaxtreme.official@gmail.com</a></p>
+  <p style="margin-top:6px; font-size:11px; opacity:0.6;">Governed by the laws of the Islamic Republic of Pakistan &amp; applicable international regulations.</p>
+</footer>
+
+<!-- ACTIVE NAV LINK SCRIPT -->
+<script>
+  const navLinks = document.querySelectorAll('nav a');
+  const sections = ['terms','privacy'];
+  window.addEventListener('scroll', () => {
+    let current = 'terms';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if(el && window.scrollY >= el.offsetTop - 80) current = id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+
+</body>
+</html>
